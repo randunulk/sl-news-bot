@@ -1,0 +1,52 @@
+name: Run NewsLK, CricketLK & HaliLK Bot
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sl-bot-runner
+  cancel-in-progress: false
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Playwright Chromium
+        run: playwright install --with-deps chromium
+
+      - name: Run bot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          NEWS_CHAT_ID: ${{ secrets.NEWS_CHAT_ID }}
+          CRICKET_CHAT_ID: ${{ secrets.CRICKET_CHAT_ID }}
+          HALI_CHAT_ID: ${{ secrets.HALI_CHAT_ID }}
+          CRICKET_API_KEY: ${{ secrets.CRICKET_API_KEY }}
+        run: python main.py
+
+      - name: Save seen_articles.json
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add seen_articles.json
+          git diff --staged --quiet || git commit -m "Update seen_articles.json"
+          git push
