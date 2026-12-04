@@ -27,7 +27,7 @@ MODEL_ID = "gemini-3.5-flash-lite"
 
 STATE_FILE = "seen_articles.json"
 MAX_ARTICLES_PER_FEED = 4
-MAX_HALI_PER_DAY = 3
+MAX_HALI_PER_DAY = 15
 CRICKET_API_COOLDOWN_SECONDS = 1800  # 30 mins -> max 48 hits/day (free limit is 100)
 TEMP_CARD_PATH = "temp_card.png"
 TEMP_HERO_PATH = "temp_hero.jpg"
@@ -77,7 +77,7 @@ Return ONLY valid JSON:
 
 RULES:
 1. CRICKET BLOCK: If this story is about cricket, set "skip": true. For all other Sri Lankan news, set "skip": false.
-2. HALI WORTHY FLAG: Set "hali_worthy": true ONLY if this is a major public-interest story ordinary Sri Lankans will get fired up about (corruption, fraud, cost of living, fuel/food prices, parliament/politician hypocrisy, unfairness to farmers/workers, major utility failures). Otherwise false.
+2. HALI WORTHY FLAG: Set "hali_worthy": true for any Sri Lankan story involving politics, parliament, government decisions, court cases, economy, cost of living, fuel/food prices, utilities, transport, or social issues that everyday Sri Lankans would have an opinion on. Only set false for dry corporate/stock-market releases or minor foreign briefs.
 3. WRITING STYLE — MATCH THIS EXACT TONE AND STRUCTURE:
    - Use crisp, natural spoken Sinhala mixed naturally with everyday English terms Sri Lankans actually use on Facebook (e.g., legal update එක, financial fraud එකක්, investigation එකකට, court order එක, budget debate එකේදී, focus එක, buzz එකක්, response එක).
    - ZERO political party bias. Report hard facts cleanly (names, exact Rs. amounts, dates, courts, numbers).
