@@ -29,6 +29,18 @@ STATE_FILE = "seen_articles.json"
 MAX_ARTICLES_PER_FEED = 4
 MAX_HALI_PER_DAY = 15
 CRICKET_API_COOLDOWN_SECONDS = 1800  # 30 mins -> max 48 hits/day (free limit is 100)
+ESPN_LIVE_XML = "https://static.cricinfo.com/rss/livescores.xml"
+MILESTONE_CHECK_COOLDOWN = 86400  # Check player career milestones once every 24 hours (~5 API hits/day)
+
+# Key Sri Lankan players to auto-track for career milestones (runs/wickets)
+SL_STAR_PLAYERS = [
+    "Kusal Mendis",
+    "Pathum Nissanka",
+    "Charith Asalanka",
+    "Wanindu Hasaranga",
+    "Kamindu Mendis",
+]
+
 TEMP_CARD_PATH = "temp_card.png"
 TEMP_HERO_PATH = "temp_hero.jpg"
 
@@ -505,6 +517,171 @@ def process_cricket_live_scores(state, browser):
     print(f"Finished CricketData Scores: {sent_scores} scorecards sent.")
 
 
+def process_espn_live_scores(state, browser):
+    """Zero-limit live cricket score checker via ESPNcricinfo XML (runs every 10 mins)."""
+    print("\n--- Checking ESPNcricinfo Live XML (Zero-Limit) ---")
+    seen_set = set(state["seen"])
+    major_teams = [
+        "sri lanka", "india", "australia", "england", "pakistan",
+        "south africa", "new zealand", "west indies", "bangladesh",
+        "afghanistan", "ireland", "zimbabwe",
+    ]
+
+    try:
+        feed = feedparser.parse(ESPN_LIVE_XML)
+    except Exception as e:
+        print(f"ESPN Live XML Error: {e}")
+        return
+
+    sent = 0
+    for entry in feed.entries:
+        title = entry.get("title", "").strip()
+        link = entry.get("link", "").strip()
+        if not title:
+            continue
+
+        lower_title = title.lower()
+        is_sl = "sri lanka" in lower_title
+        is_major = any(team in lower_title for team in major_teams)
+        if not is_sl and not is_major:
+            continue
+
+        # Only trigger if there's an actual score (contains a digit) and it changed
+        if not any(ch.isdigit() for ch in title):
+            continue
+
+        espn_key = f"espn_live:{title}"
+        if espn_key in seen_set:
+            continue
+
+        badge = "🇱🇰 SRI LANKA LIVE" if is_sl else "🌍 LIVE SCORE"
+        caption_prompt = (
+            "Write a punchy, high-energy CricketLK Facebook live update (max 70 words) in casual spoken Sinhala "
+            "with natural English cricket terms based on this live scoreline, plus 1 sharp tactical/fan question "
+            "and 3 hashtags (#CricketLK #SriLankaCricket #Cricket). Return ONLY the caption text."
+        )
+        caption = call_gemini(caption_prompt, f"Live Scoreline: {title}", expect_json=False)
+
+        render_card_png(
+            browser,
+            title,
+            badge,
+            None,
+            TEMP_CARD_PATH,
+            theme="cricket",
+            match_text=title,
+        )
+        send_telegram_photo(CRICKET_CHAT_ID, TEMP_CARD_PATH, f"🏏 {title}")
+        if caption:
+            send_telegram_text(CRICKET_CHAT_ID, f"{caption}\n\n🔗 Live: {link}")
+
+        if os.path.exists(TEMP_CARD_PATH):
+            os.remove(TEMP_CARD_PATH)
+
+        seen_set.add(espn_key)
+        state["seen"].append(espn_key)
+        sent += 1
+        print(f"[CRICKETLK ESPN LIVE SENT] {title}")
+
+    print(f"Finished ESPN Live XML: {sent} updates sent.")
+
+
+def process_sl_player_milestones(state, browser):
+    """Checks CricketData.org once per day for Sri Lankan player career milestones (e.g. 5000 runs)."""
+    if not CRICKET_API_KEY:
+        return
+
+    now = time.time()
+    if now - state.get("last_milestone_check", 0) < MILESTONE_CHECK_COOLDOWN:
+        return
+
+    print("\n--- Checking Sri Lanka Player Milestones (CricketData.org) ---")
+    state["last_milestone_check"] = now
+    player_ids = state.setdefault("player_ids", {})
+    last_stats = state.setdefault("player_last_stats", {})
+
+    for player_name in SL_STAR_PLAYERS:
+        try:
+            # 1. Resolve and cache player ID once so we don't waste search hits later
+            pid = player_ids.get(player_name)
+            if not pid:
+                search_url = f"https://api.cricapi.com/v1/players?apikey={CRICKET_API_KEY}&offset=0&search={requests.utils.quote(player_name)}"
+                s_resp = requests.get(search_url, timeout=15).json()
+                if s_resp.get("status") == "success" and s_resp.get("data"):
+                    pid = s_resp["data"][0].get("id")
+                    if pid:
+                        player_ids[player_name] = pid
+            if not pid:
+                continue
+
+            # 2. Fetch player career stats
+            info_url = f"https://api.cricapi.com/v1/players_info?apikey={CRICKET_API_KEY}&id={pid}"
+            p_resp = requests.get(info_url, timeout=15).json()
+            if p_resp.get("status") != "success":
+                continue
+
+            stats = p_resp.get("data", {}).get("stats", [])
+            for st in stats:
+                fn = str(st.get("fn", "")).lower()       # batting / bowling
+                mtype = str(st.get("matchtype", "")).upper()  # ODI / TEST / T20I
+                stat_name = str(st.get("stat", "")).lower()
+                raw_val = str(st.get("value", "0")).strip()
+
+                if not raw_val.isdigit():
+                    continue
+                val = int(raw_val)
+
+                # Track 500-run milestones (batting) & 50-wicket milestones (bowling)
+                if fn == "batting" and stat_name == "runs":
+                    step = 500
+                    label = "Runs"
+                elif fn == "bowling" and stat_name == "wkts":
+                    step = 50
+                    label = "Wickets"
+                else:
+                    continue
+
+                stat_key = f"{player_name}:{mtype}:{label}"
+                prev_val = last_stats.get(stat_key)
+                last_stats[stat_key] = val
+
+                # First time recording this player's baseline — don't fire a fake alert
+                if prev_val is None:
+                    continue
+
+                milestone = (val // step) * step
+                if milestone > 0 and prev_val < milestone <= val:
+                    headline = f"{player_name} {mtype} {milestone:,} {label} පසු කරයි!"
+                    caption_prompt = (
+                        "Write an exciting CricketLK Milestone Facebook post (max 90 words) in casual spoken Sinhala "
+                        "with natural English cricket terms celebrating this career milestone, plus 1 fan question "
+                        "and 3 hashtags (#CricketLK #SriLankaCricket #Milestone). Return ONLY the caption text."
+                    )
+                    caption = call_gemini(
+                        caption_prompt,
+                        f"Player: {player_name}\nFormat: {mtype}\nMilestone: Passed {milestone:,} career {label} (now at {val:,})",
+                        expect_json=False,
+                    )
+
+                    render_card_png(
+                        browser,
+                        headline,
+                        f"🔥 {mtype} MILESTONE",
+                        None,
+                        TEMP_CARD_PATH,
+                        theme="cricket",
+                        match_text=player_name,
+                    )
+                    send_telegram_photo(CRICKET_CHAT_ID, TEMP_CARD_PATH, f"🏆 {headline}")
+                    if caption:
+                        send_telegram_text(CRICKET_CHAT_ID, caption)
+                    if os.path.exists(TEMP_CARD_PATH):
+                        os.remove(TEMP_CARD_PATH)
+                    print(f"[CRICKETLK MILESTONE SENT] {headline}")
+        except Exception as e:
+            print(f"Milestone check error for {player_name}: {e}")
+
+
 def main():
     state = load_state()
     with sync_playwright() as p:
@@ -512,7 +689,9 @@ def main():
         try:
             process_news_and_hali(state, browser)
             process_cricket_news(state, browser)
+            process_espn_live_scores(state, browser)
             process_cricket_live_scores(state, browser)
+            process_sl_player_milestones(state, browser)
         finally:
             browser.close()
     save_state(state)
