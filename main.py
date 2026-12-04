@@ -235,15 +235,22 @@ def send_telegram_photo(chat_id, image_path, caption=""):
     if not chat_id:
         return
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendPhoto"
-    with open(image_path, "rb") as img:
-        resp = requests.post(
-            url,
-            data={"chat_id": chat_id, "caption": caption[:1000]},
-            files={"photo": img},
-            timeout=25,
-        )
-    if not resp.ok:
-        print(f"Telegram Photo Error: {resp.text}")
+    for attempt in range(3):
+        try:
+            with open(image_path, "rb") as img:
+                resp = requests.post(
+                    url,
+                    data={"chat_id": chat_id, "caption": caption[:1000]},
+                    files={"photo": img},
+                    timeout=25,
+                )
+            if resp.ok:
+                return
+            print(f"Telegram Photo Error: {resp.text}")
+            return
+        except requests.RequestException as e:
+            print(f"Telegram Photo network error (attempt {attempt + 1}/3): {e}")
+            time.sleep(3)
 
 
 def send_telegram_text(chat_id, text):
@@ -255,9 +262,16 @@ def send_telegram_text(chat_id, text):
         "text": text[:4090],
         "disable_web_page_preview": True,
     }
-    resp = requests.post(url, json=payload, timeout=15)
-    if not resp.ok:
-        print(f"Telegram Text Error: {resp.text}")
+    for attempt in range(3):
+        try:
+            resp = requests.post(url, json=payload, timeout=15)
+            if resp.ok:
+                return
+            print(f"Telegram Text Error: {resp.text}")
+            return
+        except requests.RequestException as e:
+            print(f"Telegram Text network error (attempt {attempt + 1}/3): {e}")
+            time.sleep(3)
 
 
 def call_gemini(system_instruction, user_content, expect_json=True):
@@ -691,7 +705,7 @@ def main():
             process_cricket_live_scores(state, browser)
         finally:
             browser.close()
-    save_state(state)
+            save_state(state)
 
 
 if __name__ == "__main__":
