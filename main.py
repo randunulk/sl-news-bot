@@ -30,16 +30,6 @@ MAX_ARTICLES_PER_FEED = 4
 MAX_HALI_PER_DAY = 15
 CRICKET_API_COOLDOWN_SECONDS = 1800  # 30 mins -> max 48 hits/day (free limit is 100)
 ESPN_LIVE_XML = "https://static.cricinfo.com/rss/livescores.xml"
-MILESTONE_CHECK_COOLDOWN = 86400  # Check player career milestones once every 24 hours (~5 API hits/day)
-
-# Key Sri Lankan players to auto-track for career milestones (runs/wickets)
-SL_STAR_PLAYERS = [
-    "Kusal Mendis",
-    "Pathum Nissanka",
-    "Charith Asalanka",
-    "Wanindu Hasaranga",
-    "Kamindu Mendis",
-]
 
 TEMP_CARD_PATH = "temp_card.png"
 TEMP_HERO_PATH = "temp_hero.jpg"
@@ -65,6 +55,7 @@ CRICKET_FEEDS = [
     "https://news.google.com/rss/search?q=%22Sri+Lanka+cricket%22+when:2d&hl=en-LK&gl=LK&ceid=LK:en",
     "https://www.espncricinfo.com/rss/content/story/feeds/0.xml",
     "https://www.crictracker.com/feed/",
+    "https://news.google.com/rss/search?q=cricket+(milestone+OR+%22runs%22+OR+%22wickets%22+OR+%22fastest+to%22+OR+%22becomes+the%22+OR+%22100th%22)+when:1d&hl=en-LK&gl=LK&ceid=LK:en",
 ]
 
 CRICKET_KEYWORDS = [
@@ -146,7 +137,7 @@ NEVER skip any cricket article. Return ONLY valid JSON:
 }
 
 RULES:
-1. BADGE: Use "ශ්‍රී ලංකා ක්‍රිකට්" if Sri Lanka or any Sri Lankan player is mentioned; otherwise use "ලෝක ක්‍රිකට්".
+1. BADGE: If this story is about a player reaching a career milestone or breaking a record (e.g., 5,000 runs, 100 wickets, 50th century, fastest to a record), use "🏆 MILESTONE". Otherwise use "ශ්‍රී ලංකා ක්‍රිකට්" if Sri Lanka or any Sri Lankan player is mentioned, or "ලෝක ක්‍රිකට්" for other teams.
 2. TONE: Passionate, sharp Sri Lankan cricket fan voice — mix spoken Sinhala naturally with real cricket terms (Run rate, Squad, Power play, Wicket, Test, ODI, T20, Captain, IPL, Series, Comeback).
 3. STRUCTURE:
    - Line 1: Start with "🇱🇰 ශ්‍රී ලංකා ක්‍රිකට්" or "🌍 ලෝක ක්‍රිකට්" + punchy hook with 1-2 emojis (🏏🔥).
@@ -422,6 +413,107 @@ def process_cricket_news(state, browser):
     print(f"Finished CricketLK News: {sent_cricket} drafts sent.")
 
 
+def check_match_player_milestones(match_id, state, browser):
+    """Pulls the finished match scorecard and checks career milestones for top performers (any country)."""
+    if not CRICKET_API_KEY or not match_id:
+        return
+
+    checked_matches = state.setdefault("milestone_checked_matches", [])
+    if match_id in checked_matches:
+        return
+
+    try:
+        sc_url = f"https://api.cricapi.com/v1/match_scorecard?apikey={CRICKET_API_KEY}&id={match_id}"
+        sc_resp = requests.get(sc_url, timeout=15).json()
+        if sc_resp.get("status") != "success":
+            return
+
+        match_data = sc_resp.get("data", {})
+        mtype = str(match_data.get("matchType", "")).upper()
+        innings_list = match_data.get("scorecard", [])
+
+        # Collect only players who made 30+ runs or took 2+ wickets in this match (saves API hits)
+        performers = {}
+        for inn in innings_list:
+            for bat in inn.get("batting", []):
+                p = bat.get("batsman", {})
+                if p.get("id") and int(bat.get("r", 0) or 0) >= 30:
+                    performers[p["id"]] = p.get("name", "Player")
+            for bowl in inn.get("bowling", []):
+                p = bowl.get("bowler", {})
+                if p.get("id") and int(bowl.get("w", 0) or 0) >= 2:
+                    performers[p["id"]] = p.get("name", "Player")
+
+        checked_matches.append(match_id)
+        last_stats = state.setdefault("player_last_stats", {})
+
+        # Cap at 8 player checks per finished match to stay safely within 100 free daily hits
+        for pid, player_name in list(performers.items())[:8]:
+            info_url = f"https://api.cricapi.com/v1/players_info?apikey={CRICKET_API_KEY}&id={pid}"
+            p_resp = requests.get(info_url, timeout=15).json()
+            if p_resp.get("status") != "success":
+                continue
+
+            stats = p_resp.get("data", {}).get("stats", [])
+            for st in stats:
+                fn = str(st.get("fn", "")).lower()
+                st_mtype = str(st.get("matchtype", "")).upper()
+                stat_name = str(st.get("stat", "")).lower()
+                raw_val = str(st.get("value", "0")).strip()
+
+                if not raw_val.isdigit():
+                    continue
+                if mtype and st_mtype != mtype:
+                    continue
+
+                val = int(raw_val)
+                if fn == "batting" and stat_name == "runs":
+                    step, label = 1000, "Runs"
+                elif fn == "bowling" and stat_name == "wkts":
+                    step, label = 50, "Wickets"
+                else:
+                    continue
+
+                stat_key = f"{pid}:{st_mtype}:{label}"
+                prev_val = last_stats.get(stat_key)
+                last_stats[stat_key] = val
+
+                if prev_val is None:
+                    continue
+
+                milestone = (val // step) * step
+                if milestone > 0 and prev_val < milestone <= val:
+                    headline = f"{player_name} {st_mtype} {milestone:,} {label} පසු කරයි!"
+                    caption_prompt = (
+                        "Write an exciting CricketLK Milestone Facebook post (max 90 words) in casual spoken Sinhala "
+                        "with natural English cricket terms celebrating this international cricket milestone, plus 1 fan question "
+                        "and 3 hashtags (#CricketLK #Cricket #Milestone). Return ONLY the caption text."
+                    )
+                    caption = call_gemini(
+                        caption_prompt,
+                        f"Player: {player_name}\nFormat: {st_mtype}\nMilestone: Passed {milestone:,} career {label} (now at {val:,})",
+                        expect_json=False,
+                    )
+
+                    render_card_png(
+                        browser,
+                        headline,
+                        f"🏆 {st_mtype} MILESTONE",
+                        None,
+                        TEMP_CARD_PATH,
+                        theme="cricket",
+                        match_text=player_name,
+                    )
+                    send_telegram_photo(CRICKET_CHAT_ID, TEMP_CARD_PATH, f"🏆 {headline}")
+                    if caption:
+                        send_telegram_text(CRICKET_CHAT_ID, caption)
+                    if os.path.exists(TEMP_CARD_PATH):
+                        os.remove(TEMP_CARD_PATH)
+                    print(f"[CRICKETLK GLOBAL MILESTONE SENT] {headline}")
+    except Exception as e:
+        print(f"Match milestone check error ({match_id}): {e}")
+
+
 def process_cricket_live_scores(state, browser):
     if not CRICKET_API_KEY:
         return
@@ -513,6 +605,8 @@ def process_cricket_live_scores(state, browser):
         state["seen"].append(score_key)
         sent_scores += 1
         print(f"[CRICKETLK SCORECARD SENT] {name}")
+        if match_ended:
+            check_match_player_milestones(match_id, state, browser)
 
     print(f"Finished CricketData Scores: {sent_scores} scorecards sent.")
 
@@ -586,102 +680,6 @@ def process_espn_live_scores(state, browser):
     print(f"Finished ESPN Live XML: {sent} updates sent.")
 
 
-def process_sl_player_milestones(state, browser):
-    """Checks CricketData.org once per day for Sri Lankan player career milestones (e.g. 5000 runs)."""
-    if not CRICKET_API_KEY:
-        return
-
-    now = time.time()
-    if now - state.get("last_milestone_check", 0) < MILESTONE_CHECK_COOLDOWN:
-        return
-
-    print("\n--- Checking Sri Lanka Player Milestones (CricketData.org) ---")
-    state["last_milestone_check"] = now
-    player_ids = state.setdefault("player_ids", {})
-    last_stats = state.setdefault("player_last_stats", {})
-
-    for player_name in SL_STAR_PLAYERS:
-        try:
-            # 1. Resolve and cache player ID once so we don't waste search hits later
-            pid = player_ids.get(player_name)
-            if not pid:
-                search_url = f"https://api.cricapi.com/v1/players?apikey={CRICKET_API_KEY}&offset=0&search={requests.utils.quote(player_name)}"
-                s_resp = requests.get(search_url, timeout=15).json()
-                if s_resp.get("status") == "success" and s_resp.get("data"):
-                    pid = s_resp["data"][0].get("id")
-                    if pid:
-                        player_ids[player_name] = pid
-            if not pid:
-                continue
-
-            # 2. Fetch player career stats
-            info_url = f"https://api.cricapi.com/v1/players_info?apikey={CRICKET_API_KEY}&id={pid}"
-            p_resp = requests.get(info_url, timeout=15).json()
-            if p_resp.get("status") != "success":
-                continue
-
-            stats = p_resp.get("data", {}).get("stats", [])
-            for st in stats:
-                fn = str(st.get("fn", "")).lower()       # batting / bowling
-                mtype = str(st.get("matchtype", "")).upper()  # ODI / TEST / T20I
-                stat_name = str(st.get("stat", "")).lower()
-                raw_val = str(st.get("value", "0")).strip()
-
-                if not raw_val.isdigit():
-                    continue
-                val = int(raw_val)
-
-                # Track 500-run milestones (batting) & 50-wicket milestones (bowling)
-                if fn == "batting" and stat_name == "runs":
-                    step = 500
-                    label = "Runs"
-                elif fn == "bowling" and stat_name == "wkts":
-                    step = 50
-                    label = "Wickets"
-                else:
-                    continue
-
-                stat_key = f"{player_name}:{mtype}:{label}"
-                prev_val = last_stats.get(stat_key)
-                last_stats[stat_key] = val
-
-                # First time recording this player's baseline — don't fire a fake alert
-                if prev_val is None:
-                    continue
-
-                milestone = (val // step) * step
-                if milestone > 0 and prev_val < milestone <= val:
-                    headline = f"{player_name} {mtype} {milestone:,} {label} පසු කරයි!"
-                    caption_prompt = (
-                        "Write an exciting CricketLK Milestone Facebook post (max 90 words) in casual spoken Sinhala "
-                        "with natural English cricket terms celebrating this career milestone, plus 1 fan question "
-                        "and 3 hashtags (#CricketLK #SriLankaCricket #Milestone). Return ONLY the caption text."
-                    )
-                    caption = call_gemini(
-                        caption_prompt,
-                        f"Player: {player_name}\nFormat: {mtype}\nMilestone: Passed {milestone:,} career {label} (now at {val:,})",
-                        expect_json=False,
-                    )
-
-                    render_card_png(
-                        browser,
-                        headline,
-                        f"🔥 {mtype} MILESTONE",
-                        None,
-                        TEMP_CARD_PATH,
-                        theme="cricket",
-                        match_text=player_name,
-                    )
-                    send_telegram_photo(CRICKET_CHAT_ID, TEMP_CARD_PATH, f"🏆 {headline}")
-                    if caption:
-                        send_telegram_text(CRICKET_CHAT_ID, caption)
-                    if os.path.exists(TEMP_CARD_PATH):
-                        os.remove(TEMP_CARD_PATH)
-                    print(f"[CRICKETLK MILESTONE SENT] {headline}")
-        except Exception as e:
-            print(f"Milestone check error for {player_name}: {e}")
-
-
 def main():
     state = load_state()
     with sync_playwright() as p:
@@ -691,7 +689,6 @@ def main():
             process_cricket_news(state, browser)
             process_espn_live_scores(state, browser)
             process_cricket_live_scores(state, browser)
-            process_sl_player_milestones(state, browser)
         finally:
             browser.close()
     save_state(state)
