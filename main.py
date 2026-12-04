@@ -437,7 +437,8 @@ def process_cricket_live_scores(state, browser):
 
     major_teams = {
         "sri lanka", "india", "australia", "england", "pakistan",
-        "south africa", "new zealand", "west indies", "bangladesh", "afghanistan",
+        "south africa", "new zealand", "west indies", "bangladesh",
+        "afghanistan", "ireland", "zimbabwe",
     }
 
     sent_scores = 0
@@ -453,19 +454,23 @@ def process_cricket_live_scores(state, browser):
             continue
 
         is_sl = any("sri lanka" in t for t in teams) or "sri lanka" in name.lower()
-        is_major_intl = any(t in major_teams for t in teams)
+        # Substring match catches Men's, Women's, U19, and A-teams
+        is_major_intl = any(mt in t for t in teams for mt in major_teams)
 
-        # Send all Sri Lanka score updates; for other big teams, send completed results
-        if not is_sl and not (is_major_intl and match_ended):
+        # Send BOTH live updates and final results for Sri Lanka & all major international teams
+        if not is_sl and not is_major_intl:
             continue
 
-        score_key = f"score:{match_id}:{status}"
+        # Track actual runs/wickets/status so live matches update when play moves
+        score_sig = "|".join(f"{s.get('r', 0)}/{s.get('w', 0)}({s.get('o', 0)})" for s in scores)
+        score_key = f"score:{match_id}:{status}:{score_sig}"
         if score_key in seen_set:
             continue
 
-        badge = "🇱🇰 SRI LANKA LIVE" if (is_sl and not match_ended) else (
-            "🇱🇰 MATCH RESULT" if is_sl else "🌍 MATCH RESULT"
-        )
+        if is_sl:
+            badge = "🇱🇰 SRI LANKA LIVE" if not match_ended else "🇱🇰 MATCH RESULT"
+        else:
+            badge = "🌍 LIVE SCORE" if not match_ended else "🌍 MATCH RESULT"
 
         # Render 1080x1350 CricketLK Scorecard PNG
         render_scorecard_png(browser, name, status, scores, TEMP_CARD_PATH, badge=badge)
