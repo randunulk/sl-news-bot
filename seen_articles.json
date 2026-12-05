@@ -141,11 +141,14 @@
     "espn_live:New South Wales 405/10  v Western Australia 295/6 *",
     "espn_live:South Australia 281/10  v Tasmania 210/9 *",
     "espn_live:New South Wales 405/10  v Western Australia 308/6 *",
-    "espn_live:South Australia 281/10  v Tasmania 221/9 *"
+    "espn_live:South Australia 281/10  v Tasmania 221/9 *",
+    "https://economynext.com/sri-lanka-railways-rs1-2trn-standard-gauge-plan-clashes-with-budget-documents-292057/",
+    "espn_live:New South Wales 405/10  v Western Australia 311/6 *",
+    "espn_live:South Australia 281/10  v Tasmania 221/10 *"
   ],
   "last_cricket_api_check": 1796433761.9536939,
   "hali_date": "2026-12-05",
-  "hali_count_today": 6,
+  "hali_count_today": 7,
   "milestone_checked_matches": [
     "9c40cdbf-6971-4bb3-9154-a94015d582ed",
     "52e54477-0f42-4b04-8ae2-63851f0b1ef1",
