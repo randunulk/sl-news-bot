@@ -249,9 +249,11 @@
     "https://www.cricinfo.com/ci/content/story/1565703.html?ex_cid=OTC-RSS",
     "https://www.crictracker.com/cricket-news/completely-untrue-mark-waugh-rejects-stuart-laws-retirement-claims-1690/",
     "espn_live:South Australia 281/10 &  256/10  v Tasmania 0/1 &  221/10 *",
-    "espn_live:South Australia 281/10 &  256/10  v Tasmania 221/10 &  0/1 *"
+    "espn_live:South Australia 281/10 &  256/10  v Tasmania 221/10 &  0/1 *",
+    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRDdWWDdxLTFTWFVzY3AtcXhOODhnTEZRcDlrM2g5QkNiVDVvWEpDeGUyZnJsakxpVHc3eGR6bGZfZDhJM0xsUUxLZjliVXRKeG1QbmFtcGJZWlRIRF9EVnNYTXhHUUFZNnduYjdtTUZ3TDBtLW9JZGFmeEVBd2RGakhyMmV3Qm9LSVpsSEFXYXpyaUNGUzFmeWVfUjRfQVQ2VXRib2g4b085cWhpbEFsYW1hRmFxX3BYOHRZ?oc=5",
+    "espn_live:South Australia 256/10 &  281/10  v Tasmania 0/1 &  221/10 *"
   ],
-  "last_cricket_api_check": 1796456041.4766781,
+  "last_cricket_api_check": 1796458306.5587645,
   "hali_date": "2026-12-05",
   "hali_count_today": 15,
   "milestone_checked_matches": [
