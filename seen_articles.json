@@ -216,9 +216,13 @@
     "espn_live:New South Wales 7/2 &  405/10 * v Western Australia 451/10",
     "espn_live:South Australia 281/10 &  195/5 * v Tasmania 221/10",
     "espn_live:New South Wales 405/10 &  32/2 * v Western Australia 451/10",
-    "espn_live:South Australia 281/10 &  205/5 * v Tasmania 221/10"
+    "espn_live:South Australia 281/10 &  205/5 * v Tasmania 221/10",
+    "https://www.cricinfo.com/ci/content/story/1565715.html?ex_cid=OTC-RSS",
+    "https://www.crictracker.com/cricket-appeal/india-vs-sri-lanka-3-big-names-who-were-left-out-of-indias-squad-3712/",
+    "espn_live:New South Wales 405/10 &  50/2 * v Western Australia 451/10",
+    "espn_live:South Australia 223/5 &  281/10 * v Tasmania 221/10"
   ],
-  "last_cricket_api_check": 1796449977.3393433,
+  "last_cricket_api_check": 1796452325.5624065,
   "hali_date": "2026-12-05",
   "hali_count_today": 13,
   "milestone_checked_matches": [
