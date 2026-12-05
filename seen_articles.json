@@ -201,9 +201,13 @@
     "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5XSGcycFk1aXY2cFpGQVdPaGVUdWZFMU9IUnViNFVfVWRlNE83VXJCNnZiaDRPUnBZak9FdThkX3NFUDRCd2lz?oc=5",
     "https://www.crictracker.com/cricket-news/suryakumar-yadav-joins-virat-kohli-and-rohit-sharma-in-elite-t20-10000-run-club-2021/",
     "espn_live:New South Wales 405/10  v Western Australia 451/10 *",
-    "espn_live:South Australia 156/3 &  281/10 * v Tasmania 221/10"
+    "espn_live:South Australia 156/3 &  281/10 * v Tasmania 221/10",
+    "https://news.google.com/rss/articles/CBMirgFBVV95cUxOS1pLZlFBZlF1YkdtZXA4YjN2SmVGRVgzZVBCdVV4WDU5NmJQVnQzaElpUUczejRMaGs0elBFNHRGY3UzN1RVYnZ0ZTRncjdienJLcFdjaVNkYVc4WTVHSUFZOTYwRThhRnIwUEEwZTBlQ2swbGxlbVdFOTYtc1VEUENrY1JZZllNRUZuSjFrTGpsdlN0TkJLTnlsalJDSGYtOXBfZ0NZZDhTR0ZOa1E?oc=5",
+    "https://www.cricinfo.com/ci/content/story/1565712.html?ex_cid=OTC-RSS",
+    "espn_live:New South Wales/1 &  405/10 * v Western Australia 451/10",
+    "espn_live:South Australia 171/3 &  281/10 * v Tasmania 221/10"
   ],
-  "last_cricket_api_check": 1796448098.0554895,
+  "last_cricket_api_check": 1796449977.3393433,
   "hali_date": "2026-12-05",
   "hali_count_today": 13,
   "milestone_checked_matches": [
