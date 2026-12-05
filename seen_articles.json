@@ -328,9 +328,13 @@
     "https://news.google.com/rss/articles/CBMidkFVX3lxTFBZWXJMOGhnQzRmQWRXUFM1RFhTY2VIdFQxQ1JsSG5waFJlaTNmTHFQOFAydzJSVEpjbVZEREpWRkxvMnZuUng0SHRRdlZSdmpyZ0ZQelRfa0pNZkh0Y054VlBwdDZhNWVMbjVLeVJJd0d2dTU5aXc?oc=5",
     "https://news.google.com/rss/articles/CBMid0FVX3lxTE1hVk9zTnpDZS1JNm1tVFFlSnFZMUN1RDNrWXktQ2NLMXgzYWwxRmNpRzZRWmlLbjBuNjE1Qmg2cmNXQXNmQzRaZVZMS2o2T3ZWQktMU0FYbU92cTBlT290dnV0S2ZscUUzdDdNQ2FOS2pmaV9jcnQw?oc=5",
     "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMk9qSmZ1eWN1Um5sRFV6cm5jR1I0X3dwVkp0eTJRaEJocGZDSGZranFlZ2FmMTRiMWZ5aHBVcHYzdVNUd1hPTWRxa3ZTanQ3bUV0Q2VsNUkwUFplM0N1RW0xSlJSa0V4bk9yeU9MZ2xzUUJRQ2dXOHZSNVAwMkVpeXZLaGNDOWMtY050SWtodEFFb25POVV0S1FsN3pvLWg5LXI0VWJvSjlJVGx6eElSNzRB?oc=5",
-    "espn_live:India A Women 196/2  v England A Women 195/5"
+    "espn_live:India A Women 196/2  v England A Women 195/5",
+    "espn_live:India Women Under-19s v England Women Under-19s",
+    "score:12438d6a-fe97-4687-9f0b-d3b787f8c560:Sri Lanka Women won by 9 wkts:57/10(17.4)|58/1(7.2)",
+    "score:f71a23e0-f244-4e76-8e6c-0655d76704c7:Ireland Women won by 9 wkts:107/10(18.4)|111/1(13.2)",
+    "score:4ae1d337-a9fb-4791-8e10-e3f8f802d218:Sri Lanka Women won by 9 wkts:68/10(19.1)|69/1(11.3)"
   ],
-  "last_cricket_api_check": 1796493680.6191895,
+  "last_cricket_api_check": 1796496103.5437512,
   "hali_date": "2026-12-05",
   "hali_count_today": 15,
   "milestone_checked_matches": [
@@ -339,7 +343,10 @@
     "39dd6c08-96af-4a2d-9db6-b193a04c8787",
     "e402c771-289a-47b1-9a2a-733eec27ac01",
     "5d855fd8-05b9-4f7f-8c0e-d3f6d5ad7540",
-    "dd5a2c21-8582-400f-83d9-69b4cebbd8f5"
+    "dd5a2c21-8582-400f-83d9-69b4cebbd8f5",
+    "12438d6a-fe97-4687-9f0b-d3b787f8c560",
+    "f71a23e0-f244-4e76-8e6c-0655d76704c7",
+    "4ae1d337-a9fb-4791-8e10-e3f8f802d218"
   ],
   "player_last_stats": {
     "ae38ef88-1fb7-411a-b7bf-09a7d07f0f9c:TEST:Wickets": 7,
