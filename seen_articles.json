@@ -230,9 +230,11 @@
     "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8ydU1KQ08yUk9fOXByYkNKN0U1RllNN1RoOTJta28zSDIwcjBBZndqVFNPX3N6dlBVNDRBcEVPR2xrdHpRdGJXS0tIT3FpRjRMalNyemp3?oc=5",
     "https://www.cricinfo.com/ci/content/story/1565630.html?ex_cid=OTC-RSS",
     "espn_live:New South Wales 59/3 &  405/10 * v Western Australia 451/10",
-    "espn_live:South Australia 281/10 &  242/7 * v Tasmania 221/10"
+    "espn_live:South Australia 281/10 &  242/7 * v Tasmania 221/10",
+    "espn_live:New South Wales 64/4 &  405/10 * v Western Australia 451/10",
+    "espn_live:South Australia 281/10 &  245/8 * v Tasmania 221/10"
   ],
-  "last_cricket_api_check": 1796452325.5624065,
+  "last_cricket_api_check": 1796454150.436562,
   "hali_date": "2026-12-05",
   "hali_count_today": 14,
   "milestone_checked_matches": [
