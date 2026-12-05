@@ -220,11 +220,17 @@
     "https://www.cricinfo.com/ci/content/story/1565715.html?ex_cid=OTC-RSS",
     "https://www.crictracker.com/cricket-appeal/india-vs-sri-lanka-3-big-names-who-were-left-out-of-indias-squad-3712/",
     "espn_live:New South Wales 405/10 &  50/2 * v Western Australia 451/10",
-    "espn_live:South Australia 223/5 &  281/10 * v Tasmania 221/10"
+    "espn_live:South Australia 223/5 &  281/10 * v Tasmania 221/10",
+    "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOTDVVNVR2WTJTYThRWEM2dmdnUVNxb0lBYnljMlMzX0dzSk5BdVRKUDJ0d3dxeWcxOGx1UjE5cXNUcEFScVUwb0RoTEZZR29YcGg3TzNTMDBkUm1nTndyOVRqZU04aDlOZFcwUm9vakNEYXVXYUwzYWlEUEUxWkdvSzQwUGFsMloyeEZXaWtfckRBVXBHWjBTcmVIU2dQNHA2Yzl2TGtWT2VRbEE?oc=5",
+    "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQOG5URk9feUtOdUtpbDNPdllkNFU0ME5YQnRWQ0c2SUVUY2lOeE5MVVpVN2M4ZkVnQUhpOWtXLUlKTEItWVl0UFYzTnFiVjRBVU1GYUJLd1hjR2dHZ2dXOHRZM0wyNXV6LXgteGNSYjhoa3hzMi1FejJKc1ozM3NXSDdvVUY2Q2lCZDhIajBTOTQ4TlZrbjZtZDFDZGtqbjR4OGVPR0dtanJFSlRjRG5Ua0FXanRGaWxiMTZ0SmNDSC1qUjRIVDRQQktONUpJTUthRlZaQkpuMDFCOVhFRmc?oc=5",
+    "https://www.crictracker.com/cricket-news/a-coach-wont-take-our-catches-shanto-rues-fielding-lapses-after-bangladeshs-second-odi-defeat-vs-sa-5522/",
+    "https://news.google.com/rss/articles/CBMipAFBVV95cUxOajJKaU5VVGk1LXRQc1hlS1NWeDNBV0F3T2JFYllKUXhDLVpGVzhRRVhLc3pwd1dsQ1BTS2taX2RucFJKOFhwWnliLVdWcmw0MzJVcFBEdmdqZmVqREVqWUdDY2dSUVZQbHBVRUttRWo4bTJxdUo4YWlXWGFmMDhTOVpxeGN3RjhjbXNkWXRjSk9tU2RkNHcwamc4U0NwRW9tOEUzbdIBpwFBVV95cUxNbFI4N1lEakNBN01PZTh6NFllMnkwNEZsSG1lQ2xfM21vTUliUXd3M0IwTnNVT29RNlhRS2tzbWdzaGxfa3VPMmk2cURyS0dCOENMa3JMTldXYkxuamdQckdXSkhsU1g0ZE9DaVo0dFE5dDZoVllwTGR0VXZPczI1OF83OFQ4M0VPdmhndnN6Q1JTYmFucHhySlFfUkpQNXAzazJQa284cw?oc=5",
+    "espn_live:New South Wales 405/10 &  53/3 * v Western Australia 451/10",
+    "espn_live:South Australia 242/6 &  281/10 * v Tasmania 221/10"
   ],
   "last_cricket_api_check": 1796452325.5624065,
   "hali_date": "2026-12-05",
-  "hali_count_today": 13,
+  "hali_count_today": 14,
   "milestone_checked_matches": [
     "9c40cdbf-6971-4bb3-9154-a94015d582ed",
     "52e54477-0f42-4b04-8ae2-63851f0b1ef1",
