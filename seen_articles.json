@@ -154,11 +154,17 @@
     "espn_live:New South Wales 405/10  v Western Australia 334/7 *",
     "espn_live:South Australia 281/10 &  35 * v Tasmania 221/10",
     "espn_live:New South Wales 405/10  v Western Australia 344/7 *",
-    "espn_live:South Australia 47/1 &  281/10 * v Tasmania 221/10"
+    "espn_live:South Australia 47/1 &  281/10 * v Tasmania 221/10",
+    "http://island.lk/us-f-16-fighter-jet-crashes-near-strait-of-hormuz/",
+    "http://island.lk/a-balanced-lifestyle-and-adequate-sleep-are-essential-for-the-healthy-physical-and-mental-development-of-children-prime-minister/",
+    "http://island.lk/showers-above-100-mm-are-likely-at-some-places-in-the-eastern-and-uva-provinces-and-in-polonnaruwa-hambantota-matale-and-nuwara-eliya-districts/",
+    "http://island.lk/patients-stranded-as-doctors-dentists-strike-in-three-provinces/",
+    "espn_live:New South Wales 405/10  v Western Australia 352/7 *",
+    "espn_live:South Australia 281/10 &  61/1 * v Tasmania 221/10"
   ],
-  "last_cricket_api_check": 1796437402.0799336,
+  "last_cricket_api_check": 1796439854.1244457,
   "hali_date": "2026-12-05",
-  "hali_count_today": 7,
+  "hali_count_today": 11,
   "milestone_checked_matches": [
     "9c40cdbf-6971-4bb3-9154-a94015d582ed",
     "52e54477-0f42-4b04-8ae2-63851f0b1ef1",
