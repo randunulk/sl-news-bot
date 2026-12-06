@@ -531,9 +531,10 @@
     "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPeVJyUlVhVV9sYWNsa3E2aUNFUGpXNHFTS2k0dkFjVjVIdWdZejRqV3Bkazh1cU1QVEt0cVB0dXdMRjZlSTlTdGhEdC1CeXhDeVYxVWZVY2tTOUJMYWpsMGhzN2JJbVR5MHd4bzJjdGlZUXVqMzlSdnZtc29Xa2EzTEg3QWtQQWliRWk3R3NXZEdGVnF2dmcteUpBd2d2R2c5OGgxbmhKMlR1aFhVQzVsaUJIZGhvckVuNTFYbjZYUXFERDV1R3RvM3lLelBJUmY4VXMxYUlScVRDTHg0?oc=5",
     "score:8202aa69-d762-433b-a157-0794045ccc6e:England Lions need 85 runs in 72 balls:319/8(50)|235/1(38)",
     "https://www.cricinfo.com/ci/content/story/1565893.html?ex_cid=OTC-RSS",
-    "https://www.crictracker.com/cricket-news/rasikh-salams-all-round-heroics-help-baroda-lift-third-smat-title-andhras-dream-run-ends-in-final/"
+    "https://www.crictracker.com/cricket-news/rasikh-salams-all-round-heroics-help-baroda-lift-third-smat-title-andhras-dream-run-ends-in-final/",
+    "score:8202aa69-d762-433b-a157-0794045ccc6e:England Lions won by 6 wkts:319/8(50)|320/4(50)"
   ],
-  "last_cricket_api_check": 1796569851.812236,
+  "last_cricket_api_check": 1796571654.4750514,
   "hali_date": "2026-12-06",
   "hali_count_today": 15,
   "milestone_checked_matches": [
@@ -545,7 +546,8 @@
     "dd5a2c21-8582-400f-83d9-69b4cebbd8f5",
     "12438d6a-fe97-4687-9f0b-d3b787f8c560",
     "f71a23e0-f244-4e76-8e6c-0655d76704c7",
-    "4ae1d337-a9fb-4791-8e10-e3f8f802d218"
+    "4ae1d337-a9fb-4791-8e10-e3f8f802d218",
+    "8202aa69-d762-433b-a157-0794045ccc6e"
   ],
   "player_last_stats": {
     "ae38ef88-1fb7-411a-b7bf-09a7d07f0f9c:TEST:Wickets": 7,
@@ -572,6 +574,13 @@
     "8f4c667c-4bb2-4808-a77b-ebece70f4273:ODI:Runs": 0,
     "8f4c667c-4bb2-4808-a77b-ebece70f4273:ODI:Wickets": 3,
     "42820505-67d8-4de7-98ab-0d121fddcc30:ODI:Runs": 573,
-    "42820505-67d8-4de7-98ab-0d121fddcc30:ODI:Wickets": 2
+    "42820505-67d8-4de7-98ab-0d121fddcc30:ODI:Wickets": 2,
+    "da8eab48-0e5c-426a-999c-d0959789b123:T20:Runs": 438,
+    "da8eab48-0e5c-426a-999c-d0959789b123:FC:Runs": 845,
+    "da8eab48-0e5c-426a-999c-d0959789b123:LISTA:Runs": 948,
+    "da8eab48-0e5c-426a-999c-d0959789b123:T20:Wickets": 0,
+    "da8eab48-0e5c-426a-999c-d0959789b123:FC:Wickets": 2,
+    "da8eab48-0e5c-426a-999c-d0959789b123:LISTA:Wickets": 4,
+    "81b084df-4619-4d99-8500-3792fd8eef32:TEST:Runs": 3130
   }
 }
