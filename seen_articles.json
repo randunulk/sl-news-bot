@@ -362,11 +362,17 @@
     "espn_live:New South Wales 136/10 &  405/10  v Western Australia 451/10 &  51 *",
     "espn_live:South Australia 256/10 &  281/10  v Tasmania 35/2 &  221/10 *",
     "espn_live:New South Wales 136/10 &  405/10  v Western Australia 55 &  451/10 *",
-    "espn_live:South Australia 256/10 &  281/10  v Tasmania 221/10 &  46/2 *"
+    "espn_live:South Australia 256/10 &  281/10  v Tasmania 221/10 &  46/2 *",
+    "http://island.lk/showers-about-100-mm-are-likely-in-the-eastern-central-and-uva-provinces-and-in-hambantota-and-polonnaruwa-districts/",
+    "http://island.lk/supreme-court-dismisses-ex-army-spy-chiefs-fr-in-noyahr-case/",
+    "http://island.lk/disability-inclusion-essential-to-national-development-pm/",
+    "http://island.lk/former-sjb-mp-buddhika-pathirana-remanded/",
+    "espn_live:New South Wales 136/10 &  405/10  v Western Australia 56 &  451/10 *",
+    "espn_live:South Australia 256/10 &  281/10  v Tasmania 53/3 &  221/10 *"
   ],
-  "last_cricket_api_check": 1796519474.263589,
+  "last_cricket_api_check": 1796521380.6601117,
   "hali_date": "2026-12-06",
-  "hali_count_today": 3,
+  "hali_count_today": 7,
   "milestone_checked_matches": [
     "9c40cdbf-6971-4bb3-9154-a94015d582ed",
     "52e54477-0f42-4b04-8ae2-63851f0b1ef1",
