@@ -358,7 +358,9 @@
     "espn_live:New South Wales 136/10 &  405/10  v Western Australia 451/10 &  30 *",
     "espn_live:South Australia 256/10 &  281/10  v Tasmania 24/2 &  221/10 *",
     "espn_live:New South Wales 136/10 &  405/10  v Western Australia 40 &  451/10 *",
-    "espn_live:South Australia 256/10 &  281/10  v Tasmania 28/2 &  221/10 *"
+    "espn_live:South Australia 256/10 &  281/10  v Tasmania 28/2 &  221/10 *",
+    "espn_live:New South Wales 136/10 &  405/10  v Western Australia 451/10 &  51 *",
+    "espn_live:South Australia 256/10 &  281/10  v Tasmania 35/2 &  221/10 *"
   ],
   "last_cricket_api_check": 1796519474.263589,
   "hali_date": "2026-12-06",
